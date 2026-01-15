@@ -4,5 +4,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [ ] **Track: Core Event Discovery & Atomic Booking PoC**
+- [~] **Track: Core Event Discovery & Atomic Booking PoC**
   *Link: [./tracks/core_discovery_20260115/](./tracks/core_discovery_20260115/)*
