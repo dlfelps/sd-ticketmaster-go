@@ -4,7 +4,7 @@
 - [x] Task: Initialize Docker Compose with PostgreSQL and Redis services. (6110a7f)
     - [ ] Create `docker-compose.yml` configured for Postgres 15 and Redis 7.
     - [ ] Verify container connectivity.
-- [ ] Task: Define Database Schema (Migration 001).
+- [x] Task: Define Database Schema (Migration 001). (5df8926)
     - [ ] Create SQL script for `venues`, `performers`, `events`, and `tickets` tables.
     - [ ] Seed database with mock data (1 Venue, 2 Performers, 5 Events, 100 Tickets).
 
