@@ -1,7 +1,7 @@
 # Implementation Plan - Core Event Discovery & Atomic Booking PoC
 
 ## Phase 1: Infrastructure & Environment Setup
-- [ ] Task: Initialize Docker Compose with PostgreSQL and Redis services.
+- [x] Task: Initialize Docker Compose with PostgreSQL and Redis services. (6110a7f)
     - [ ] Create `docker-compose.yml` configured for Postgres 15 and Redis 7.
     - [ ] Verify container connectivity.
 - [ ] Task: Define Database Schema (Migration 001).
