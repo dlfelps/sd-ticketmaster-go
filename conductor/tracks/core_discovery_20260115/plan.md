@@ -12,7 +12,7 @@
 - [x] Task: Scaffold Go Project Structure. (9146edf)
     - [ ] Initialize `go.mod`.
     - [ ] Setup folder structure (`cmd`, `internal`, `pkg`).
-- [ ] Task: Implement Data Access Layer (DAL) for Events.
+- [x] Task: Implement Data Access Layer (DAL) for Events. (addf2ca)
     - [ ] Write tests for fetching events from Postgres.
     - [ ] Implement `GetEvents` repository function.
 - [ ] Task: Implement HTTP Handlers for Event Discovery.
