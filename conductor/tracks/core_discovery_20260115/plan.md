@@ -15,7 +15,7 @@
 - [x] Task: Implement Data Access Layer (DAL) for Events. (addf2ca)
     - [ ] Write tests for fetching events from Postgres.
     - [ ] Implement `GetEvents` repository function.
-- [ ] Task: Implement HTTP Handlers for Event Discovery.
+- [x] Task: Implement HTTP Handlers for Event Discovery. (b093caf)
     - [ ] Create `GET /events` handler with query param filters (category, location).
     - [ ] Wire up HTTP server using `chi` or standard `net/http`.
 
