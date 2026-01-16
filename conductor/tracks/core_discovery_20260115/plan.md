@@ -29,7 +29,7 @@
         1. Acquire Redis Lock.
         2. If success, update Ticket status to 'RESERVED' in DB.
         3. Return success/expiry time.
-- [ ] Task: Implement Confirmation Flow (Confirm).
+- [x] Task: Implement Confirmation Flow (Confirm). (c3c3c4b)
     - [ ] Implement `POST /bookings/confirm` handler:
         1. Verify Lock ownership.
         2. Update Ticket status to 'BOOKED'.
