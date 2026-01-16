@@ -20,7 +20,7 @@
     - [ ] Wire up HTTP server using `chi` or standard `net/http`.
 
 ## Phase 3: Booking Service & Distributed Locking (Go)
-- [ ] Task: Implement Redis Client & Locking Primitive.
+- [x] Task: Implement Redis Client & Locking Primitive. (baef4c6)
     - [ ] Write tests for `AcquireLock` and `ReleaseLock` using `SETNX`.
     - [ ] Implement the locking helper functions.
 - [ ] Task: Implement Reservation Flow (Reserve).
