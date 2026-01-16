@@ -19,7 +19,7 @@
     - [ ] Create `GET /events` handler with query param filters (category, location).
     - [ ] Wire up HTTP server using `chi` or standard `net/http`.
 
-## Phase 3: Booking Service & Distributed Locking (Go)
+## Phase 3: Booking Service & Distributed Locking (Go) [checkpoint: b430da7]
 - [x] Task: Implement Redis Client & Locking Primitive. (baef4c6)
     - [ ] Write tests for `AcquireLock` and `ReleaseLock` using `SETNX`.
     - [ ] Implement the locking helper functions.
