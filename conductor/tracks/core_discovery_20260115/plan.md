@@ -38,7 +38,7 @@
 ## Phase 4: Frontend Implementation (React)
 - [x] Task: Scaffold React Application. (4f1ecf2)
     - [ ] Initialize React app with TypeScript and Tailwind/Bootstrap.
-- [ ] Task: Implement Event List View.
+- [x] Task: Implement Event List View. (cc86c46)
     - [ ] Create component to fetch and display events from `GET /events`.
 - [ ] Task: Implement Booking Interaction.
     - [ ] Create "Reserve" button on event/ticket items.
