@@ -8,7 +8,7 @@
     - [ ] Create SQL script for `venues`, `performers`, `events`, and `tickets` tables.
     - [ ] Seed database with mock data (1 Venue, 2 Performers, 5 Events, 100 Tickets).
 
-## Phase 2: Event & Search Service (Go)
+## Phase 2: Event & Search Service (Go) [checkpoint: 02201d6]
 - [x] Task: Scaffold Go Project Structure. (9146edf)
     - [ ] Initialize `go.mod`.
     - [ ] Setup folder structure (`cmd`, `internal`, `pkg`).
