@@ -65,6 +65,7 @@ func main() {
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/events", eventHandler.GetEvents)
+	mux.HandleFunc("/tickets", eventHandler.GetTickets)
 	mux.HandleFunc("/bookings/reserve", bookingHandler.Reserve)
 	mux.HandleFunc("/bookings/confirm", bookingHandler.Confirm)
 

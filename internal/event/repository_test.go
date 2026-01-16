@@ -43,3 +43,26 @@ func TestGetEvents(t *testing.T) {
 	assert.NoError(t, err)
 	assert.Len(t, events, 1)
 }
+
+func TestGetTickets(t *testing.T) {
+	db, mock, err := sqlmock.New()
+	if err != nil {
+		t.Fatalf("an error '%s' was not expected when opening a stub database connection", err)
+	}
+	defer db.Close()
+
+	repo := NewRepository(db)
+
+	rows := sqlmock.NewRows([]string{"id", "event_id", "seat_number", "price", "status"}).
+		AddRow(1, 1, "A1", 100.0, "AVAILABLE").
+		AddRow(2, 1, "A2", 100.0, "BOOKED")
+
+	mock.ExpectQuery("SELECT id, event_id, seat_number, price, status FROM tickets WHERE event_id = \\$1 ORDER BY seat_number").
+		WithArgs(1).
+		WillReturnRows(rows)
+
+	tickets, err := repo.GetTickets(context.Background(), 1)
+	assert.NoError(t, err)
+	assert.Len(t, tickets, 2)
+	assert.Equal(t, "A1", tickets[0].SeatNumber)
+}

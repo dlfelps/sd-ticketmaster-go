@@ -8,6 +8,7 @@ import (
 
 type Repository interface {
 	GetEvents(ctx context.Context, category, location string) ([]Event, error)
+	GetTickets(ctx context.Context, eventID int) ([]Ticket, error)
 }
 
 type repository struct {
@@ -49,4 +50,24 @@ func (r *repository) GetEvents(ctx context.Context, category, location string) (
 	}
 
 	return events, nil
+}
+
+func (r *repository) GetTickets(ctx context.Context, eventID int) ([]Ticket, error) {
+	query := "SELECT id, event_id, seat_number, price, status FROM tickets WHERE event_id = $1 ORDER BY seat_number"
+	rows, err := r.db.QueryContext(ctx, query, eventID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var tickets []Ticket
+	for rows.Next() {
+		var t Ticket
+		err := rows.Scan(&t.ID, &t.EventID, &t.SeatNumber, &t.Price, &t.Status)
+		if err != nil {
+			return nil, err
+		}
+		tickets = append(tickets, t)
+	}
+	return tickets, nil
 }

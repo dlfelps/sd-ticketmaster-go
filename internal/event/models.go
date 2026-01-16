@@ -24,3 +24,11 @@ type Performer struct {
 	Name  string `json:"name"`
 	Genre string `json:"genre"`
 }
+
+type Ticket struct {
+	ID         int     `json:"id"`
+	EventID    int     `json:"event_id"`
+	SeatNumber string  `json:"seat_number"`
+	Price      float64 `json:"price"`
+	Status     string  `json:"status"`
+}
