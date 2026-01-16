@@ -60,3 +60,34 @@ func (h *Handler) Reserve(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(resp)
 }
+
+func (h *Handler) Confirm(w http.ResponseWriter, r *http.Request) {
+	var req ConfirmationRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	lockKey := fmt.Sprintf("ticket_lock:%s", req.TicketID)
+
+	// In a real app, verify lock ownership here.
+	// For PoC, we just finalize.
+
+	// 1. Update DB status
+	err := h.repo.UpdateTicketStatus(r.Context(), req.TicketID, "BOOKED", req.UserID)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	// 2. Release Redis Lock
+	h.locker.ReleaseLock(r.Context(), lockKey)
+
+	resp := ConfirmationResponse{
+		TicketID: req.TicketID,
+		Status:   "BOOKED",
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(resp)
+}

@@ -120,3 +120,31 @@ func TestReserveHandler_InvalidJSON(t *testing.T) {
 
 	assert.Equal(t, http.StatusBadRequest, rr.Code)
 }
+
+func TestConfirmHandler_Success(t *testing.T) {
+	mockLocker := new(MockLocker)
+	mockRepo := new(MockRepository)
+	handler := NewHandler(mockRepo, mockLocker)
+
+	reqBody := ConfirmationRequest{
+		TicketID:     "1",
+		UserID:       "user_123",
+		PaymentToken: "tok_visa",
+	}
+	body, _ := json.Marshal(reqBody)
+
+	mockRepo.On("UpdateTicketStatus", mock.Anything, "1", "BOOKED", "user_123").Return(nil)
+	mockLocker.On("ReleaseLock", mock.Anything, "ticket_lock:1").Return(nil)
+
+	req, _ := http.NewRequest("POST", "/bookings/confirm", bytes.NewBuffer(body))
+	rr := httptest.NewRecorder()
+
+	handler.Confirm(rr, req)
+
+	assert.Equal(t, http.StatusOK, rr.Code)
+	
+	var resp ConfirmationResponse
+	json.Unmarshal(rr.Body.Bytes(), &resp)
+	assert.Equal(t, "BOOKED", resp.Status)
+	assert.Equal(t, "1", resp.TicketID)
+}
