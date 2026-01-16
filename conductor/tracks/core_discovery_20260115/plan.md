@@ -36,7 +36,7 @@
         3. Release Redis Lock.
 
 ## Phase 4: Frontend Implementation (React)
-- [ ] Task: Scaffold React Application.
+- [x] Task: Scaffold React Application. (4f1ecf2)
     - [ ] Initialize React app with TypeScript and Tailwind/Bootstrap.
 - [ ] Task: Implement Event List View.
     - [ ] Create component to fetch and display events from `GET /events`.
