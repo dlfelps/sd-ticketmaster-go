@@ -35,7 +35,7 @@
         2. Update Ticket status to 'BOOKED'.
         3. Release Redis Lock.
 
-## Phase 4: Frontend Implementation (React)
+## Phase 4: Frontend Implementation (React) [checkpoint: fb4b04c]
 - [x] Task: Scaffold React Application. (4f1ecf2)
     - [ ] Initialize React app with TypeScript and Tailwind/Bootstrap.
 - [x] Task: Implement Event List View. (cc86c46)
