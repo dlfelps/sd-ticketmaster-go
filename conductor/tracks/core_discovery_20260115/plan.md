@@ -23,7 +23,7 @@
 - [x] Task: Implement Redis Client & Locking Primitive. (baef4c6)
     - [ ] Write tests for `AcquireLock` and `ReleaseLock` using `SETNX`.
     - [ ] Implement the locking helper functions.
-- [ ] Task: Implement Reservation Flow (Reserve).
+- [x] Task: Implement Reservation Flow (Reserve). (b4bfe80)
     - [ ] Write tests for atomic reservation (success vs. conflict scenarios).
     - [ ] Implement `POST /bookings/reserve` handler:
         1. Acquire Redis Lock.
