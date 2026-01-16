@@ -40,7 +40,7 @@
     - [ ] Initialize React app with TypeScript and Tailwind/Bootstrap.
 - [x] Task: Implement Event List View. (cc86c46)
     - [ ] Create component to fetch and display events from `GET /events`.
-- [ ] Task: Implement Booking Interaction.
+- [x] Task: Implement Booking Interaction. (839f73f)
     - [ ] Create "Reserve" button on event/ticket items.
     - [ ] Handle 409 Conflict states visually (disable button).
     - [ ] Show 10-minute countdown timer upon successful reservation.
