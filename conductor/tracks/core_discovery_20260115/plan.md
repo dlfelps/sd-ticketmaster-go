@@ -9,7 +9,7 @@
     - [ ] Seed database with mock data (1 Venue, 2 Performers, 5 Events, 100 Tickets).
 
 ## Phase 2: Event & Search Service (Go)
-- [ ] Task: Scaffold Go Project Structure.
+- [x] Task: Scaffold Go Project Structure. (9146edf)
     - [ ] Initialize `go.mod`.
     - [ ] Setup folder structure (`cmd`, `internal`, `pkg`).
 - [ ] Task: Implement Data Access Layer (DAL) for Events.
