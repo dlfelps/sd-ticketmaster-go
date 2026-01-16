@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
+import TicketList from './TicketList';
 
 interface Event {
   id: number;
@@ -17,6 +18,7 @@ const EventList = ({ category }: EventListProps) => {
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [selectedEventId, setSelectedEventId] = useState<number | null>(null);
 
   useEffect(() => {
     const fetchEvents = async () => {
@@ -49,6 +51,17 @@ const EventList = ({ category }: EventListProps) => {
           <span className="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mt-2">
             {event.category}
           </span>
+          
+          <button 
+            onClick={() => setSelectedEventId(selectedEventId === event.id ? null : event.id)}
+            className="block w-full mt-4 bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded"
+          >
+            {selectedEventId === event.id ? 'Hide Tickets' : 'View Tickets'}
+          </button>
+
+          {selectedEventId === event.id && (
+            <TicketList eventId={event.id} />
+          )}
         </div>
       ))}
     </div>
