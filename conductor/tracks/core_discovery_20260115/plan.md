@@ -47,6 +47,6 @@
     - [ ] Create "Confirm Purchase" button to finalize.
 
 ## Phase 5: End-to-End Verification
-- [ ] Task: Integration Testing.
-    - [ ] Verify full flow: Search -> Reserve (Check Redis Key) -> Confirm (Check DB Status).
-    - [ ] Test concurrency: Attempt double booking from two clients.
+- [x] Task: Integration Testing.
+    - [x] Verify full flow: Search -> Reserve (Check Redis Key) -> Confirm (Check DB Status).
+    - [x] Test concurrency: Attempt double booking from two clients.
